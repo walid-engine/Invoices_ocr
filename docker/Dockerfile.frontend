@@ -1,0 +1,6 @@
+FROM nginx:1.27-alpine
+
+# Copy Nginx config
+COPY docker/nginx.conf /etc/nginx/nginx.conf
+
+# Static and media will be mounted via volumes

@@ -1,0 +1,30 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    tesseract-ocr \
+    poppler-utils \
+    libgl1 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r /app/requirements.txt
+
+COPY . /app
+
+# Create static dir for collectstatic
+RUN mkdir -p /app/staticfiles
+
+# Expose port
+EXPOSE 8000
+
+# Collect static at build (non-fatal if settings not configured for prod)
+RUN python manage.py collectstatic --noinput || true
+
+CMD ["gunicorn", "invoices_project.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3"]

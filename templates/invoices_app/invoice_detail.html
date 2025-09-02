@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Détails facture</title>
+  <link rel="stylesheet" href="{% static 'invoices_app/styles.css' %}">
+</head>
+<body>
+  <nav class="nav">
+    <a href="{% url 'invoices_app:invoice_list' %}">Retour liste</a>
+    <a href="{% url 'invoices_app:export_invoice_xlsx' invoice.id %}">Exporter (XLSX)</a>
+  </nav>
+  <main class="container">
+    <h1>Facture {{ invoice.invoice_number }} - {{ invoice.vendor_name }}</h1>
+
+    <section class="grid">
+      <div>
+        <h3>Métadonnées</h3>
+        <ul>
+          <li><strong>Fournisseur:</strong> {{ invoice.vendor_name }}</li>
+          <li><strong>Numéro:</strong> {{ invoice.invoice_number }}</li>
+          <li><strong>Date:</strong> {{ invoice.invoice_date }}</li>
+          <li><strong>Total:</strong> {{ invoice.total_amount }} {{ invoice.currency }}</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Résumé IA</h3>
+        <p>{{ invoice.summary }}</p>
+      </div>
+    </section>
+
+    {% if invoice.image_file %}
+    <section>
+      <h3>Aperçu</h3>
+      <img class="preview" src="{{ invoice.image_file.url }}" alt="Aperçu facture" />
+    </section>
+    {% endif %}
+
+    <section>
+      <h3>Lignes</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>Qté</th>
+            <th>PU</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for line in lines %}
+          <tr>
+            <td>{{ line.description }}</td>
+            <td>{{ line.quantity }}</td>
+            <td>{{ line.unit_price }}</td>
+            <td>{{ line.line_total }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4">Aucune ligne détectée.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h3>Texte OCR</h3>
+      <pre class="code">{{ invoice.ocr_text }}</pre>
+    </section>
+  </main>
+</body>
+</html>

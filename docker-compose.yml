@@ -1,0 +1,31 @@
+version: "3.9"
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    container_name: invoices-backend
+    environment:
+      - DJANGO_DEBUG=${DJANGO_DEBUG:-0}
+      - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY:-change-me}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS:-localhost,127.0.0.1}
+      - MISTRAL_API_KEY=${MISTRAL_API_KEY:-}
+      - MISTRAL_VISION_MODEL=${MISTRAL_VISION_MODEL:-pixtral-large-latest}
+    volumes:
+      - ./media:/app/media
+      - ./staticfiles:/app/staticfiles
+    expose:
+      - "8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    container_name: invoices-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    volumes:
+      - ./staticfiles:/static:ro
+      - ./media:/media:ro

@@ -1,0 +1,11 @@
+.nav{display:flex;gap:12px;padding:12px;background:#111;color:#fff}
+.nav a{color:#fff;text-decoration:none;padding:6px 10px;border:1px solid #333;border-radius:6px}
+.container{max-width:980px;margin:24px auto;padding:0 16px}
+.btn{display:inline-block;background:#2563eb;color:#fff;border:none;padding:8px 14px;border-radius:8px;text-decoration:none}
+.table{width:100%;border-collapse:collapse;margin-top:12px}
+.table th,.table td{border:1px solid #ddd;padding:8px}
+.dropzone{margin:12px 0;padding:36px;border:2px dashed #888;border-radius:12px;text-align:center;color:#555;cursor:pointer}
+.dropzone.dragover{background:#eef6ff;border-color:#60a5fa}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.preview{max-width:100%;height:auto;border:1px solid #ddd;border-radius:8px}
+pre.code{white-space:pre-wrap;background:#0b1020;color:#e5e7eb;padding:12px;border-radius:8px}

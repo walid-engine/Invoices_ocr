@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Factures</title>
+  <link rel="stylesheet" href="{% static 'invoices_app/styles.css' %}">
+</head>
+<body>
+  <nav class="nav">
+    <a href="{% url 'invoices_app:upload' %}">Importer</a>
+    <a href="{% url 'invoices_app:export_all_invoices_xlsx' %}">Exporter tout (XLSX)</a>
+  </nav>
+  <main class="container">
+    <h1>Factures</h1>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Fournisseur</th>
+          <th>Numéro</th>
+          <th>Date</th>
+          <th>Total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for inv in invoices %}
+        <tr>
+          <td>{{ inv.id }}</td>
+          <td>{{ inv.vendor_name }}</td>
+          <td>{{ inv.invoice_number }}</td>
+          <td>{{ inv.invoice_date }}</td>
+          <td>{{ inv.total_amount }} {{ inv.currency }}</td>
+          <td><a class="btn" href="{% url 'invoices_app:invoice_detail' inv.id %}">Détails</a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6">Aucune facture pour le moment.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

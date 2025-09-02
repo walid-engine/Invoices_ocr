@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Import de factures</title>
+  <link rel="stylesheet" href="{% static 'invoices_app/styles.css' %}">
+</head>
+<body>
+  <nav class="nav">
+    <a href="{% url 'invoices_app:invoice_list' %}">Liste des factures</a>
+  </nav>
+  <main class="container">
+    <h1>Glisser-déposer vos factures (PDF/JPG/PNG)</h1>
+    <form id="upload-form" method="post" enctype="multipart/form-data" action="{% url 'invoices_app:upload_invoice' %}">
+      {% csrf_token %}
+      <input type="file" name="invoice" id="id_invoice" hidden required>
+      <div id="dropzone" class="dropzone">
+        Déposez votre fichier ici ou cliquez pour parcourir.
+      </div>
+      <button class="btn" type="submit">Analyser</button>
+    </form>
+      </main>
+  <script src="{% static 'invoices_app/upload.js' %}"></script>
+</body>
+</html>
