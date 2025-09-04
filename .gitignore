@@ -1,21 +1,5 @@
-# Python
 *.pyc
 __pycache__/
-*.pyo
-*.pyd
-*.env
-.venv/
-
-# Django
 db.sqlite3
 media/
-staticfiles/
-*.log
-
-# IDE
-.vscode/
-.idea/
-
-# OS
-.DS_Store
-Thumbs.db
+.venv/
