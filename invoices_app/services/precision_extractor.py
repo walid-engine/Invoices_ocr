@@ -6,7 +6,17 @@ from pdf2image import convert_from_path
 from PIL import Image, ImageEnhance, ImageFilter
 import pytesseract
 from datetime import datetime
+import tempfile
+import os
 from .morocco_validator import validate_morocco_invoice_complete
+try:
+    # Intégration optionnelle Mistral (si clé/API dispo)
+    from .mistral_ocr import mistral_available, ocr_with_mistral  # type: ignore
+except Exception:  # pragma: no cover
+    def mistral_available() -> bool:  # type: ignore
+        return False
+    def ocr_with_mistral(image_path: str) -> str:  # type: ignore
+        return ""
 
 
 def advanced_image_enhancement(image: Image.Image) -> Image.Image:
@@ -68,6 +78,25 @@ def extract_precise_text(pdf_path: str) -> str:
             ]
             
             page_texts = []
+            # Optionnel: OCR via Mistral Vision si disponible (combine avec Tesseract)
+            try:
+                if mistral_available():
+                    with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tmp_img:
+                        temp_path = tmp_img.name
+                    # Sauvegarder l'image améliorée pour l'envoyer à Mistral
+                    enhanced.save(temp_path, format="PNG")
+                    try:
+                        mistral_text = ocr_with_mistral(temp_path)
+                        if mistral_text and len(mistral_text.strip()) > 20:
+                            page_texts.append(mistral_text.strip())
+                            print(f"[PRECISION] Mistral OCR utilisé page {i+1} ({len(mistral_text)} chars)")
+                    finally:
+                        try:
+                            os.remove(temp_path)
+                        except Exception:
+                            pass
+            except Exception as e:
+                print(f"[PRECISION] Mistral OCR erreur: {e}")
             
             for config in ocr_configs:
                 try:
@@ -543,7 +572,7 @@ def extract_dates_precise(text: str) -> Dict[str, str]:
     return dates
 
 
-def process_invoice_precision(pdf_path: str) -> Tuple[Dict[str, str], List[Dict[str, Any]]]:
+def process_invoice_precision(pdf_path: str) -> Tuple[Dict[str, str], List[Dict[str, Any]], str]:
     """Traitement PRÉCISION - Extraction exacte des vraies données"""
     print(f"[PRECISION] === TRAITEMENT ULTRA-PRÉCIS ===")
     print(f"[PRECISION] Fichier: {Path(pdf_path).name}")
@@ -552,7 +581,7 @@ def process_invoice_precision(pdf_path: str) -> Tuple[Dict[str, str], List[Dict[
     text = extract_precise_text(pdf_path)
     if not text:
         print("[PRECISION] Échec extraction - abandon")
-        return {}, []
+        return {}, [], ""
     
     print(f"[PRECISION] Texte extrait: {len(text)} caractères")
     
@@ -616,4 +645,4 @@ def process_invoice_precision(pdf_path: str) -> Tuple[Dict[str, str], List[Dict[
     print(f"[PRECISION] Lignes: {len(validated_lines)} services")
     print("[PRECISION] DONNÉES RÉELLES EXTRAITES!")
     
-    return validated_data, validated_lines
+    return validated_data, validated_lines, text

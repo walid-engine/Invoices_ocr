@@ -14,6 +14,8 @@ from django.urls import reverse
 from .forms import InvoiceUploadForm
 from .models import Invoice, InvoiceLine
 from .services.precision_extractor import process_invoice_precision
+from pdf2image import convert_from_path
+from PIL import Image
 from .services.morocco_excel import export_single_morocco, export_all_morocco
 
 
@@ -25,7 +27,7 @@ def upload_view(request: HttpRequest) -> HttpResponse:
             invoice = Invoice.objects.create(original_file=file)
 
             # Traitement PRÉCISION - Extraction exacte des vraies données
-            data, lines_data = process_invoice_precision(invoice.original_file.path)
+            data, lines_data, ocr_text = process_invoice_precision(invoice.original_file.path)
             
             # === INFORMATIONS DE BASE ===
             invoice.invoice_number = data.get('invoice_number', f'INV-{invoice.id}')
@@ -114,8 +116,27 @@ def upload_view(request: HttpRequest) -> HttpResponse:
                 parts.append(f"du {invoice.invoice_date.strftime('%d/%m/%Y')}")
             
             invoice.summary = " - ".join(parts) if parts else "Facture analysée"
-            
             # Sauvegarder d'abord la facture
+            # Générer une image d'aperçu (première page) si possible
+            try:
+                pages = convert_from_path(invoice.original_file.path, dpi=200, first_page=1, last_page=1)
+                if pages:
+                    preview: Image.Image = pages[0]
+                    # Sauvegarder en PNG dans MEDIA
+                    preview_name = f"invoices/images/{Path(invoice.original_file.name).stem}_preview.png"
+                    preview_path = Path(invoice.original_file.storage.location) / preview_name
+                    preview_path.parent.mkdir(parents=True, exist_ok=True)
+                    preview.save(preview_path, format="PNG")
+                    invoice.image_file.name = str(preview_name)
+            except Exception as e:
+                print(f"[PREVIEW] Impossible de générer l'aperçu: {e}")
+
+            # OCR brut
+            try:
+                invoice.ocr_text = ocr_text or ""
+            except Exception:
+                invoice.ocr_text = ""
+
             invoice.save()
             
             # === CRÉER LES LIGNES DE PRODUITS ===

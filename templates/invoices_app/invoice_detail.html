@@ -45,7 +45,7 @@
         <p>{{ invoice.vendor_name|default:"Fournisseur non identifié" }}</p>
       </div>
       <div class="amount-highlight">
-        {{ invoice.total_amount|default:"0.00" }} {{ invoice.currency|default:"EUR" }}
+        {{ invoice.total_amount|default:"0.00" }} {{ invoice.currency|default:"MAD" }}
       </div>
     </div>
 
@@ -68,7 +68,7 @@
         </div>
         <div class="detail-item">
           <span class="detail-label">Devise:</span>
-          <span class="detail-value">{{ invoice.currency|default:"EUR" }}</span>
+          <span class="detail-value">{{ invoice.currency|default:"MAD" }}</span>
         </div>
       </div>
 
@@ -115,19 +115,19 @@
         <h3>💰 Montants</h3>
         <div class="detail-item">
           <span class="detail-label">Montant HT:</span>
-          <span class="detail-value">{{ invoice.subtotal_ht|default:"<span class='empty-value'>Non défini</span>"|safe }} {{ invoice.currency|default:"EUR" }}</span>
+          <span class="detail-value">{{ invoice.subtotal_ht|default:"<span class='empty-value'>Non défini</span>"|safe }} {{ invoice.currency|default:"MAD" }}</span>
         </div>
         <div class="detail-item">
           <span class="detail-label">Montant TVA:</span>
-          <span class="detail-value">{{ invoice.tax_amount|default:"<span class='empty-value'>Non défini</span>"|safe }} {{ invoice.currency|default:"EUR" }}</span>
+          <span class="detail-value">{{ invoice.tax_amount|default:"<span class='empty-value'>Non défini</span>"|safe }} {{ invoice.currency|default:"MAD" }}</span>
         </div>
         <div class="detail-item">
           <span class="detail-label">Remise:</span>
-          <span class="detail-value">{{ invoice.discount_amount|default:"<span class='empty-value'>Non définie</span>"|safe }} {{ invoice.currency|default:"EUR" }}</span>
+          <span class="detail-value">{{ invoice.discount_amount|default:"<span class='empty-value'>Non définie</span>"|safe }} {{ invoice.currency|default:"MAD" }}</span>
         </div>
         <div class="detail-item">
           <span class="detail-label">Total TTC:</span>
-          <span class="detail-value amount-highlight">{{ invoice.total_amount|default:"0.00" }} {{ invoice.currency|default:"EUR" }}</span>
+          <span class="detail-value amount-highlight">{{ invoice.total_amount|default:"0.00" }} {{ invoice.currency|default:"MAD" }}</span>
         </div>
       </div>
     </div>
@@ -177,8 +177,8 @@
             <tr>
               <td><strong>{{ line.description|default:"Description non disponible" }}</strong></td>
               <td style="text-align: center;">{{ line.quantity|default:"1" }}</td>
-              <td style="text-align: right;">{{ line.unit_price|default:"0.00" }} {{ invoice.currency|default:"EUR" }}</td>
-              <td style="text-align: right; font-weight: bold;">{{ line.line_total|default:"0.00" }} {{ invoice.currency|default:"EUR" }}</td>
+              <td style="text-align: right;">{{ line.unit_price|default:"0.00" }} {{ invoice.currency|default:"MAD" }}</td>
+              <td style="text-align: right; font-weight: bold;">{{ line.line_total|default:"0.00" }} {{ invoice.currency|default:"MAD" }}</td>
             </tr>
           {% endfor %}
           </tbody>
