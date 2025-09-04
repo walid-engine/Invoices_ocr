@@ -1,0 +1,28 @@
+=== DONNEES EXTRAITES ===
+invoice_number: FA202506-0003
+vendor_name: Solutions
+vendor_email: contact@metafy.solutions
+vendor_phone: +212522943290
+vendor_address: 7, PLACE DU NID DIRIS 2 EME ETAGE QUA
+currency: MAD
+client_name: La Pr
+
+=== LIGNES EXTRAITES (3) ===
+Ligne 1:
+  description: Accompagnement à la préparation de la paie Mois :
+  quantity: 1.0
+  unit_price: 15.0
+  line_total: 15.0
+
+Ligne 2:
+  description: Accompagnement à la déclarations CNSS Mois : 11/
+  quantity: 12.0
+  unit_price: 41.666666666666664
+  line_total: 500.0
+
+Ligne 3:
+  description: Rapport d'Audit des Incohérences dans le Traitement de la
+  quantity: 1.0
+  unit_price: 5.0
+  line_total: 5.0
+

@@ -4,70 +4,213 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Détails facture</title>
+  <title>Facture {{ invoice.invoice_number|default:"#"|truncatechars:20 }}</title>
   <link rel="stylesheet" href="{% static 'invoices_app/styles.css' %}">
+  <style>
+    .invoice-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 20px; border-radius: 10px; }
+    .invoice-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px; }
+    .info-section { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .info-section h3 { color: #2c5aa0; border-bottom: 2px solid #e3f2fd; padding-bottom: 10px; margin-bottom: 15px; }
+    .detail-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f0f0f0; }
+    .detail-item:last-child { border-bottom: none; }
+    .detail-label { font-weight: 600; color: #555; }
+    .detail-value { color: #333; }
+    .amount-highlight { font-weight: bold; color: #2e7d32; font-size: 1.1em; }
+    .empty-value { color: #999; font-style: italic; }
+    .lines-table { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .lines-table table { width: 100%; }
+    .lines-table th { background: #2c5aa0; color: white; padding: 12px; }
+    .lines-table td { padding: 12px; border-bottom: 1px solid #eee; }
+    .ocr-section { background: #f8f9fa; border-radius: 8px; padding: 20px; margin-top: 30px; }
+    .ocr-text { background: white; border: 1px solid #ddd; border-radius: 4px; padding: 15px; font-family: monospace; font-size: 12px; max-height: 300px; overflow-y: auto; white-space: pre-wrap; }
+  </style>
 </head>
 <body>
   <nav class="nav">
-    <a href="{% url 'invoices_app:invoice_list' %}">Retour liste</a>
-    <a href="{% url 'invoices_app:export_invoice_xlsx' invoice.id %}">Exporter (XLSX)</a>
+    <a href="{% url 'invoices_app:upload' %}">📤 Importer</a>
+    <a href="{% url 'invoices_app:invoice_list' %}">📋 Liste factures</a>
+    <a href="{% url 'invoices_app:export_invoice_xlsx' invoice.id %}">📄 Exporter Excel</a>
+    <form method="post" action="{% url 'invoices_app:delete_invoice' invoice.id %}" style="display: inline;" 
+          onsubmit="return confirm('Supprimer cette facture ?')">
+      {% csrf_token %}
+      <button type="submit" class="btn" style="background-color: #dc3545; color: white;">🗑️ Supprimer</button>
+    </form>
   </nav>
+  
   <main class="container">
-    <h1>Facture {{ invoice.invoice_number }} - {{ invoice.vendor_name }}</h1>
-
-    <section class="grid">
+    <!-- En-tête de facture -->
+    <div class="invoice-header">
       <div>
-        <h3>Métadonnées</h3>
-        <ul>
-          <li><strong>Fournisseur:</strong> {{ invoice.vendor_name }}</li>
-          <li><strong>Numéro:</strong> {{ invoice.invoice_number }}</li>
-          <li><strong>Date:</strong> {{ invoice.invoice_date }}</li>
-          <li><strong>Total:</strong> {{ invoice.total_amount }} {{ invoice.currency }}</li>
-        </ul>
+        <h1>📄 Facture {{ invoice.invoice_number|default:"Sans numéro" }}</h1>
+        <p>{{ invoice.vendor_name|default:"Fournisseur non identifié" }}</p>
       </div>
-      <div>
-        <h3>Résumé IA</h3>
-        <p>{{ invoice.summary }}</p>
+      <div class="amount-highlight">
+        {{ invoice.total_amount|default:"0.00" }} {{ invoice.currency|default:"EUR" }}
       </div>
-    </section>
+    </div>
 
+    <!-- Grille d'informations -->
+    <div class="invoice-info-grid">
+      <!-- Informations Facture -->
+      <div class="info-section">
+        <h3>🧾 Informations Facture</h3>
+        <div class="detail-item">
+          <span class="detail-label">Numéro:</span>
+          <span class="detail-value">{{ invoice.invoice_number|default:"<span class='empty-value'>Non défini</span>"|safe }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Date facture:</span>
+          <span class="detail-value">{{ invoice.invoice_date|default:"<span class='empty-value'>Non définie</span>"|safe }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Date échéance:</span>
+          <span class="detail-value">{{ invoice.due_date|default:"<span class='empty-value'>Non définie</span>"|safe }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Devise:</span>
+          <span class="detail-value">{{ invoice.currency|default:"EUR" }}</span>
+        </div>
+      </div>
+
+      <!-- Informations Fournisseur -->
+      <div class="info-section">
+        <h3>🏢 Fournisseur</h3>
+        <div class="detail-item">
+          <span class="detail-label">Nom:</span>
+          <span class="detail-value">{{ invoice.vendor_name|default:"<span class='empty-value'>Non défini</span>"|safe }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Adresse:</span>
+          <span class="detail-value">{{ invoice.vendor_address|default:"<span class='empty-value'>Non définie</span>"|safe }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Téléphone:</span>
+          <span class="detail-value">{{ invoice.vendor_phone|default:"<span class='empty-value'>Non défini</span>"|safe }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Email:</span>
+          <span class="detail-value">{{ invoice.vendor_email|default:"<span class='empty-value'>Non défini</span>"|safe }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">ID Fiscal:</span>
+          <span class="detail-value">{{ invoice.vendor_tax_id|default:"<span class='empty-value'>Non défini</span>"|safe }}</span>
+        </div>
+      </div>
+
+      <!-- Informations Client -->
+      <div class="info-section">
+        <h3>👤 Client</h3>
+        <div class="detail-item">
+          <span class="detail-label">Nom:</span>
+          <span class="detail-value">{{ invoice.client_name|default:"<span class='empty-value'>Non défini</span>"|safe }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Adresse:</span>
+          <span class="detail-value">{{ invoice.client_address|default:"<span class='empty-value'>Non définie</span>"|safe }}</span>
+        </div>
+      </div>
+
+      <!-- Montants -->
+      <div class="info-section">
+        <h3>💰 Montants</h3>
+        <div class="detail-item">
+          <span class="detail-label">Montant HT:</span>
+          <span class="detail-value">{{ invoice.subtotal_ht|default:"<span class='empty-value'>Non défini</span>"|safe }} {{ invoice.currency|default:"EUR" }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Montant TVA:</span>
+          <span class="detail-value">{{ invoice.tax_amount|default:"<span class='empty-value'>Non défini</span>"|safe }} {{ invoice.currency|default:"EUR" }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Remise:</span>
+          <span class="detail-value">{{ invoice.discount_amount|default:"<span class='empty-value'>Non définie</span>"|safe }} {{ invoice.currency|default:"EUR" }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Total TTC:</span>
+          <span class="detail-value amount-highlight">{{ invoice.total_amount|default:"0.00" }} {{ invoice.currency|default:"EUR" }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Informations Paiement -->
+    <div class="info-section" style="margin-bottom: 30px;">
+      <h3>💳 Paiement</h3>
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+        <div class="detail-item">
+          <span class="detail-label">Mode:</span>
+          <span class="detail-value">{{ invoice.payment_method|default:"<span class='empty-value'>Non défini</span>"|safe }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Conditions:</span>
+          <span class="detail-value">{{ invoice.payment_terms|default:"<span class='empty-value'>Non définies</span>"|safe }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">RIB/IBAN:</span>
+          <span class="detail-value">{{ invoice.bank_rib|default:"<span class='empty-value'>Non défini</span>"|safe }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aperçu image si disponible -->
     {% if invoice.image_file %}
-    <section>
-      <h3>Aperçu</h3>
-      <img class="preview" src="{{ invoice.image_file.url }}" alt="Aperçu facture" />
-    </section>
+    <div class="info-section" style="margin-bottom: 30px; text-align: center;">
+      <h3>🖼️ Aperçu Document</h3>
+      <img src="{{ invoice.image_file.url }}" alt="Aperçu facture" style="max-width: 100%; max-height: 400px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);" />
+    </div>
     {% endif %}
 
-    <section>
-      <h3>Lignes</h3>
-      <table class="table">
-        <thead>
-          <tr>
-            <th>Description</th>
-            <th>Qté</th>
-            <th>PU</th>
-            <th>Total</th>
-          </tr>
-        </thead>
-        <tbody>
+    <!-- Lignes de facture -->
+    <div class="lines-table">
+      <h2 style="margin: 0; padding: 20px; background: #f8f9fa; border-bottom: 1px solid #ddd;">📋 Lignes de Facture</h2>
+      {% if lines %}
+        <table>
+          <thead>
+            <tr>
+              <th>📝 Description</th>
+              <th style="text-align: center;">📊 Quantité</th>
+              <th style="text-align: right;">💲 Prix Unitaire</th>
+              <th style="text-align: right;">💰 Total</th>
+            </tr>
+          </thead>
+          <tbody>
           {% for line in lines %}
-          <tr>
-            <td>{{ line.description }}</td>
-            <td>{{ line.quantity }}</td>
-            <td>{{ line.unit_price }}</td>
-            <td>{{ line.line_total }}</td>
-          </tr>
-          {% empty %}
-          <tr><td colspan="4">Aucune ligne détectée.</td></tr>
+            <tr>
+              <td><strong>{{ line.description|default:"Description non disponible" }}</strong></td>
+              <td style="text-align: center;">{{ line.quantity|default:"1" }}</td>
+              <td style="text-align: right;">{{ line.unit_price|default:"0.00" }} {{ invoice.currency|default:"EUR" }}</td>
+              <td style="text-align: right; font-weight: bold;">{{ line.line_total|default:"0.00" }} {{ invoice.currency|default:"EUR" }}</td>
+            </tr>
           {% endfor %}
-        </tbody>
-      </table>
-    </section>
+          </tbody>
+        </table>
+      {% else %}
+        <div style="padding: 40px; text-align: center; color: #666;">
+          <p>❌ Aucune ligne de facture détaillée détectée</p>
+          <p><small>Les informations de montant total sont disponibles dans la section Montants ci-dessus.</small></p>
+        </div>
+      {% endif %}
+    </div>
 
-    <section>
-      <h3>Texte OCR</h3>
-      <pre class="code">{{ invoice.ocr_text }}</pre>
-    </section>
+    <!-- Résumé -->
+    {% if invoice.summary %}
+    <div class="info-section" style="margin: 30px 0;">
+      <h3>📄 Résumé Automatique</h3>
+      <div style="line-height: 1.6; color: #333;">{{ invoice.summary|linebreaks }}</div>
+    </div>
+    {% endif %}
+
+    <!-- Texte OCR (collapsible) -->
+    <div class="ocr-section">
+      <h3 onclick="toggleOCR()" style="cursor: pointer; user-select: none;">🔍 Texte OCR Brut <small>(cliquez pour afficher/masquer)</small></h3>
+      <div id="ocrText" class="ocr-text" style="display: none;">{{ invoice.ocr_text|default:"Texte OCR non disponible" }}</div>
+    </div>
   </main>
+
+  <script>
+    function toggleOCR() {
+      const ocrDiv = document.getElementById('ocrText');
+      ocrDiv.style.display = ocrDiv.style.display === 'none' ? 'block' : 'none';
+    }
+  </script>
 </body>
 </html>

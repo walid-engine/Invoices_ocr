@@ -29,12 +29,11 @@ else:
         "http://localhost:8080",
     ]
 
-# Dev-friendly cookie settings to avoid CSRF issues behind proxy
+# Dev-friendly cookie settings to avoid CSRF issues
 SESSION_COOKIE_SECURE = False if DEBUG else True
 CSRF_COOKIE_SECURE = False if DEBUG else True
-if DEBUG:
-    CSRF_COOKIE_DOMAIN = "localhost"
-    SESSION_COOKIE_DOMAIN = "localhost"
+CSRF_COOKIE_HTTPONLY = False
+CSRF_COOKIE_SAMESITE = 'Lax'
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -103,3 +102,25 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Configuration Auto Processor
+AUTO_PROCESSOR_ENABLED = True
+
+# Configuration Logging pour l'auto processor
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'level': 'INFO',
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'loggers': {
+        'invoices_app.services.auto_processor': {
+            'handlers': ['console'],
+            'level': 'INFO',
+            'propagate': True,
+        },
+    },
+}

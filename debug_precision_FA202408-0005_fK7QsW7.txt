@@ -1,0 +1,163 @@
+=== TEXTE BRUT PRÉCISION ===
+© e
+*COGITAS
+J y 1 h
+e e Solutions
+e e
+Facture : FA202408-0005 FC ENERGIE
+| | Direction ||45 BD zERkTOUNIETG3 APTE (co
+M: Virement Bancaire S CAD2) CASABLANCA
+mi CASABLANCA
+| RayOne ie : 46 BD ZERKTOUNI ETG3 APT6 Tel : Fax :
+(C/O CADZ) CASABLANCA ICE: 002201340000085
+Devis N°DV202407-0004 du 31/07/2024
+Licence Serveur RAY1 ERP 13 208,89 5,00 Licence | 20,00 10 567,11 52 835,55
+Maintenance annuelle, Support technique, hotline et Mise à 118 800,00 0,15 An 0,00 118 800,00 17 820,00
+jour RayOne ERP, pour première année :
+Nombre de JH Paramétrages 4 000,00 15,00 JourH 20,00 3 200,00 48 000,00
+Nombre de JH Formation 4 000,00 15,00 JourH 20,00 3 200,00 48 000,00
+Installation , migration des artices clients et fourniseurs 4 000,00 1,00 JourH 0,00 4 000,00 4 000,00
+paramétrage de configurateur et nomenclature
+commerciale
+Option web abonnement annuel 1 000,00 2,00 An 0,00 1 000,00 2 000,00
+Couverture fonctionnelle de la solution:
+
+=== PAGE BREAK ===
+
+e e
+e oŒ\ DA EL \
+COGITAS
+e e Solutions
+e ©
+Facture : FA202408-0005 FC ENERGIE
+| va DES Dit | |45eDzeRkTOUN ETG3 APTE (co
+MI: de Virement Bancaire ] SOI CADZ) CASABLANCA
+CE A CASABLANCA
+férence RayOne ie : 46 BD ZERKTOUNI ETG3 APT6 Tel : Fax :
+(C/O CADZ) CASABLANCA ICE: 002201340000085
+* Avant Achat , Tarifier
+* Dossier d'import
+* Tronc commun : Général , Messagerie interne
+* Gestion éléctronique des documents
+* Gestion des signature (WorkFlow)
+* Nomenclature commerciale
+* Configurateur
+* Gestion comptable, Comptabilité analytique , Trésorerie
+* Immobilisations
+* TVA
+* Gestion budgétaire
+* CRM
+* Gestion après vente
+* Gestion de la production
+* Gestion de la maintenance
+* Gestion des lots
+* Gestion des séries
+* Dashboad
+* Business intelligence* Avant Achat, Tarifier
+* Dossier d'import
+* Tronc commun : Général , Messagerie interne
+* Gestion éléctronique des documents
+* Gestion des signature (WorkFlow)
+* Nomenclature commerciale
+* Configurateur
+* Gestion comptable, Comptabilité analytique , Trésorerie
+* Immobilisations
+* TVA
+* Gestion budgétaire
+* CRM
+* Gestion après vente
+* Gestion de la production
+* Gestion de la maintenance
+* Gestion des lots
+* Gestion des séries
+* Dashboad
+* Business intelligence
+D sre6ssss | 20% | sassim | oo | oo | zo7166
+Arrêté la présente facture à la somme: Deux Cent Sept Mille Cent Quatre-Vingt-Six Dirham (s) e
+Condition du réglement: Virement Bancaire
+Page 2 of 2
+COGITAS SARL ,100 000,00 Dh, RC : 405165, CNSS : 1009490 , IF : 25283923, TP: 34480903, ICE :002087000000046
+RIB : 007 780 0004025000000333 85 AWB agence: CASA Zenata
+Adresse : 207 BD LA RESISTANCE ETG 7 BUREAU N 14 , Casablanca - MAROC
+Tel : 0523 273 802, Gsm : 0661 962 603 - Email :contact@cogitas.ma
+
+=== LIGNES NUMÉROTÉES ===
+L001: © e
+L002: *COGITAS
+L003: J y 1 h
+L004: e e Solutions
+L005: e e
+L006: Facture : FA202408-0005 FC ENERGIE
+L007: | | Direction ||45 BD zERkTOUNIETG3 APTE (co
+L008: M: Virement Bancaire S CAD2) CASABLANCA
+L009: mi CASABLANCA
+L010: | RayOne ie : 46 BD ZERKTOUNI ETG3 APT6 Tel : Fax :
+L011: (C/O CADZ) CASABLANCA ICE: 002201340000085
+L012: Devis N°DV202407-0004 du 31/07/2024
+L013: Licence Serveur RAY1 ERP 13 208,89 5,00 Licence | 20,00 10 567,11 52 835,55
+L014: Maintenance annuelle, Support technique, hotline et Mise à 118 800,00 0,15 An 0,00 118 800,00 17 820,00
+L015: jour RayOne ERP, pour première année :
+L016: Nombre de JH Paramétrages 4 000,00 15,00 JourH 20,00 3 200,00 48 000,00
+L017: Nombre de JH Formation 4 000,00 15,00 JourH 20,00 3 200,00 48 000,00
+L018: Installation , migration des artices clients et fourniseurs 4 000,00 1,00 JourH 0,00 4 000,00 4 000,00
+L019: paramétrage de configurateur et nomenclature
+L020: commerciale
+L021: Option web abonnement annuel 1 000,00 2,00 An 0,00 1 000,00 2 000,00
+L022: Couverture fonctionnelle de la solution:
+L024: === PAGE BREAK ===
+L026: e e
+L027: e oŒ\ DA EL \
+L028: COGITAS
+L029: e e Solutions
+L030: e ©
+L031: Facture : FA202408-0005 FC ENERGIE
+L032: | va DES Dit | |45eDzeRkTOUN ETG3 APTE (co
+L033: MI: de Virement Bancaire ] SOI CADZ) CASABLANCA
+L034: CE A CASABLANCA
+L035: férence RayOne ie : 46 BD ZERKTOUNI ETG3 APT6 Tel : Fax :
+L036: (C/O CADZ) CASABLANCA ICE: 002201340000085
+L037: * Avant Achat , Tarifier
+L038: * Dossier d'import
+L039: * Tronc commun : Général , Messagerie interne
+L040: * Gestion éléctronique des documents
+L041: * Gestion des signature (WorkFlow)
+L042: * Nomenclature commerciale
+L043: * Configurateur
+L044: * Gestion comptable, Comptabilité analytique , Trésorerie
+L045: * Immobilisations
+L046: * TVA
+L047: * Gestion budgétaire
+L048: * CRM
+L049: * Gestion après vente
+L050: * Gestion de la production
+L051: * Gestion de la maintenance
+L052: * Gestion des lots
+L053: * Gestion des séries
+L054: * Dashboad
+L055: * Business intelligence* Avant Achat, Tarifier
+L056: * Dossier d'import
+L057: * Tronc commun : Général , Messagerie interne
+L058: * Gestion éléctronique des documents
+L059: * Gestion des signature (WorkFlow)
+L060: * Nomenclature commerciale
+L061: * Configurateur
+L062: * Gestion comptable, Comptabilité analytique , Trésorerie
+L063: * Immobilisations
+L064: * TVA
+L065: * Gestion budgétaire
+L066: * CRM
+L067: * Gestion après vente
+L068: * Gestion de la production
+L069: * Gestion de la maintenance
+L070: * Gestion des lots
+L071: * Gestion des séries
+L072: * Dashboad
+L073: * Business intelligence
+L074: D sre6ssss | 20% | sassim | oo | oo | zo7166
+L075: Arrêté la présente facture à la somme: Deux Cent Sept Mille Cent Quatre-Vingt-Six Dirham (s) e
+L076: Condition du réglement: Virement Bancaire
+L077: Page 2 of 2
+L078: COGITAS SARL ,100 000,00 Dh, RC : 405165, CNSS : 1009490 , IF : 25283923, TP: 34480903, ICE :002087000000046
+L079: RIB : 007 780 0004025000000333 85 AWB agence: CASA Zenata
+L080: Adresse : 207 BD LA RESISTANCE ETG 7 BUREAU N 14 , Casablanca - MAROC
+L081: Tel : 0523 273 802, Gsm : 0661 962 603 - Email :contact@cogitas.ma

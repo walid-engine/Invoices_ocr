@@ -1,0 +1,53 @@
+=== TEXTE BRUT PRECISION MAXIMALE ===
+e e
+
+<COGITAS
+y) y Fax
+
+e e Solutions
+
+e @
+
+Facture : FA202408-0005 FC ENERGIE
+Mode de Virement Bancaire ate livraisot CADZ) CASABLANCA
+'aiemen CASABLANCA
+éférence RayOne ieu livraiso 46 BD ZERKTOUNI ETG3 APT6 Tel: Fax :
+(C/O CADZ) CASABLANCA ICE: 002201340000085
+ésignatio! rix Brut QT! Unite emise rix Net Montant Net
+
+Devis N°DV202407-0004 du 31/07/2024
+Licence Serveur RAY1 ERP 13 208,89 5,00 Licence| 20,00 10 567,11 52 835,55
+Maintenance annuelle, Support technique, hotline et Mise a 118 800,00 0,15 An 0,00 118 800,00 17 820,00
+jour RayOne ERP, pour première année :
+Nombre de JH Paramétrages 4 000,00 15,00 JourH 20,00 3 200,00 48 000,00
+Nombre de JH Formation 4 000,00 15,00 JourH 20,00 3 200,00 48 000,00
+Installation , migration des artices clients et fourniseurs 4 000,00 1,00 JourH | 0,00 4 000,00 4 000,00
+paramétrage de configurateur et nomenclature
+commerciale
+Option web abonnement annuel 1 000,00 2,00 An 0,00 1 000,00 2 000,00
+Couverture fonctionnelle de la solution:
+
+
+=== LIGNES NUMEROTEES ===
+L001: e e
+L003: <COGITAS
+L004: y) y Fax
+L006: e e Solutions
+L008: e @
+L010: Facture : FA202408-0005 FC ENERGIE
+L011: Mode de Virement Bancaire ate livraisot CADZ) CASABLANCA
+L012: 'aiemen CASABLANCA
+L013: éférence RayOne ieu livraiso 46 BD ZERKTOUNI ETG3 APT6 Tel: Fax :
+L014: (C/O CADZ) CASABLANCA ICE: 002201340000085
+L015: ésignatio! rix Brut QT! Unite emise rix Net Montant Net
+L017: Devis N°DV202407-0004 du 31/07/2024
+L018: Licence Serveur RAY1 ERP 13 208,89 5,00 Licence| 20,00 10 567,11 52 835,55
+L019: Maintenance annuelle, Support technique, hotline et Mise a 118 800,00 0,15 An 0,00 118 800,00 17 820,00
+L020: jour RayOne ERP, pour première année :
+L021: Nombre de JH Paramétrages 4 000,00 15,00 JourH 20,00 3 200,00 48 000,00
+L022: Nombre de JH Formation 4 000,00 15,00 JourH 20,00 3 200,00 48 000,00
+L023: Installation , migration des artices clients et fourniseurs 4 000,00 1,00 JourH | 0,00 4 000,00 4 000,00
+L024: paramétrage de configurateur et nomenclature
+L025: commerciale
+L026: Option web abonnement annuel 1 000,00 2,00 An 0,00 1 000,00 2 000,00
+L027: Couverture fonctionnelle de la solution:

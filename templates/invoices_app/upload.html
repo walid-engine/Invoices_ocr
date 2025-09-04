@@ -13,9 +13,9 @@
   </nav>
   <main class="container">
     <h1>Glisser-déposer vos factures (PDF/JPG/PNG)</h1>
-    <form id="upload-form" method="post" enctype="multipart/form-data" action="{% url 'invoices_app:upload_invoice' %}">
+    <form id="upload-form" method="post" enctype="multipart/form-data" action="{% url 'invoices_app:upload' %}">
       {% csrf_token %}
-      <input type="file" name="invoice" id="id_invoice" hidden required>
+      <input type="file" name="file" id="id_file" hidden required>
       <div id="dropzone" class="dropzone">
         Déposez votre fichier ici ou cliquez pour parcourir.
       </div>

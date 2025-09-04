@@ -1,0 +1,59 @@
+=== TEXTE BRUT PRÉCISION ===
+<COGITAS
+
+e Solutions
+
+Devis : DV202507-0002 ;
+Comimca
+
+| _ oieston | |54€, bo Moutay Voussef, résiä. My
+Virement Bancaire S Youssef, bat. E - 20000 Casablanca
+CASABLANCA
+
+ie 54E, bd Moulay Youssef, Fax : 0522 229 640
+résid. Mly Youssef, bat. E - ICE: 001557191000008
+
+Module spécifique Simpl-LIYAS : La demande de génération 5 000,00 5,00 JourH 5 000,00 25 000,00
+des articles TH TSC
+
+Cahier des charges du mode EDI
+
+de la demande de génération en masse des articles TH
+
+TSC
+
+25 000,0 av sanooo | 000 | 000 | sn000
+
+Arrêté la présente facture à la somme: Trente Mille Dirham (s)
+
+Condition du réglement: Virement Bancaire
+Page 1 of1
+
+COGITAS SARL ,100 000,00 Dh, RC : 405165, CNSS : 1009490 , IF : 25283923, TP: 34480903, ICE :002087000000046
+RIB : 007 780 0004025000000333 85 AWB agence: CASA Zenata
+Adresse : 207 BD LA RESISTANCE ETG 7 BUREAU N 14 , Casablanca - MAROC
+Tel : 0523 273 802, Gsm : 0661 962 603 - Email :contact@cogitas.ma
+
+=== LIGNES NUMÉROTÉES ===
+L001: <COGITAS
+L003: e Solutions
+L005: Devis : DV202507-0002 ;
+L006: Comimca
+L008: | _ oieston | |54€, bo Moutay Voussef, résiä. My
+L009: Virement Bancaire S Youssef, bat. E - 20000 Casablanca
+L010: CASABLANCA
+L012: ie 54E, bd Moulay Youssef, Fax : 0522 229 640
+L013: résid. Mly Youssef, bat. E - ICE: 001557191000008
+L015: Module spécifique Simpl-LIYAS : La demande de génération 5 000,00 5,00 JourH 5 000,00 25 000,00
+L016: des articles TH TSC
+L018: Cahier des charges du mode EDI
+L020: de la demande de génération en masse des articles TH
+L022: TSC
+L024: 25 000,0 av sanooo | 000 | 000 | sn000
+L026: Arrêté la présente facture à la somme: Trente Mille Dirham (s)
+L028: Condition du réglement: Virement Bancaire
+L029: Page 1 of1
+L031: COGITAS SARL ,100 000,00 Dh, RC : 405165, CNSS : 1009490 , IF : 25283923, TP: 34480903, ICE :002087000000046
+L032: RIB : 007 780 0004025000000333 85 AWB agence: CASA Zenata
+L033: Adresse : 207 BD LA RESISTANCE ETG 7 BUREAU N 14 , Casablanca - MAROC
+L034: Tel : 0523 273 802, Gsm : 0661 962 603 - Email :contact@cogitas.ma

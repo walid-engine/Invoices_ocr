@@ -10,7 +10,12 @@
 <body>
   <nav class="nav">
     <a href="{% url 'invoices_app:upload' %}">Importer</a>
-    <a href="{% url 'invoices_app:export_all_invoices_xlsx' %}">Exporter tout (XLSX)</a>
+    <a href="{% url 'invoices_app:export_all_invoices_xlsx' %}">📄 Exporter tout (Excel)</a>
+    <form method="post" action="{% url 'invoices_app:delete_all_invoices' %}" style="display: inline;" 
+          onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer TOUTES les factures ?')">
+      {% csrf_token %}
+      <button type="submit" class="btn" style="background-color: #dc3545; color: white;">🗑️ Supprimer tout</button>
+    </form>
   </nav>
   <main class="container">
     <h1>Factures</h1>
@@ -22,7 +27,7 @@
           <th>Numéro</th>
           <th>Date</th>
           <th>Total</th>
-          <th></th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -33,7 +38,14 @@
           <td>{{ inv.invoice_number }}</td>
           <td>{{ inv.invoice_date }}</td>
           <td>{{ inv.total_amount }} {{ inv.currency }}</td>
-          <td><a class="btn" href="{% url 'invoices_app:invoice_detail' inv.id %}">Détails</a></td>
+          <td>
+            <a class="btn" href="{% url 'invoices_app:invoice_detail' inv.id %}">👁️ Détails</a>
+            <form method="post" action="{% url 'invoices_app:delete_invoice' inv.id %}" style="display: inline;" 
+                  onsubmit="return confirm('Supprimer cette facture ?')">
+              {% csrf_token %}
+              <button type="submit" class="btn" style="background-color: #dc3545; color: white; font-size: 12px;">🗑️</button>
+            </form>
+          </td>
         </tr>
       {% empty %}
         <tr><td colspan="6">Aucune facture pour le moment.</td></tr>
